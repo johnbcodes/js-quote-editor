@@ -85,7 +85,7 @@
 		>
 			{#if form?.error}
 				<div class="bg-primary-bg text-primary w-full rounded-md p-2">
-					{#each form.errors.all as error (error.id)}
+					{#each form.errors.all as error, i (i)}
 						<p>{error}</p>
 					{/each}
 				</div>
@@ -149,7 +149,7 @@
 			>
 				{#if form?.error}
 					<div class="bg-primary-bg text-primary w-full rounded-md p-2">
-						{#each form.errors.all as error (error.id)}
+						{#each form.errors.all as error, i (i)}
 							<p>{error}</p>
 						{/each}
 					</div>

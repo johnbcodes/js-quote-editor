@@ -1,4 +1,4 @@
-import { schema } from './schema.js';
+import { createValidator, updateValidator } from './schema.js';
 import { quotes, lineItemDates, lineItems } from '#lib/server/db/schema.js';
 import { transformErrors } from '#lib/errors.js';
 import { eq, inArray } from 'drizzle-orm';
@@ -15,23 +15,23 @@ export async function load({ locals: { db } }) {
 export const actions = {
 	create: async ({ locals: { db }, request }) => {
 		const formData = Object.fromEntries(await request.formData());
-		const form = schema.safeParse(formData);
+		const form = createValidator.safeParse(formData);
 
 		if (form.success) {
 			await db.insert(quotes).values({ name: form.data.name });
 		} else {
-			return fail(422, { error: true, errors: transformErrors(form.error.errors) });
+			return fail(422, { error: true, errors: transformErrors(form.error.issues) });
 		}
 	},
 
 	update: async ({ locals: { db }, request }) => {
 		const formData = Object.fromEntries(await request.formData());
-		const form = schema.safeParse(formData);
+		const form = updateValidator.safeParse(formData);
 
 		if (form.success) {
 			await db.update(quotes).set({ name: form.data.name }).where(eq(quotes.id, form.data.id));
 		} else {
-			return fail(422, { error: true, errors: transformErrors(form.error.errors) });
+			return fail(422, { error: true, errors: transformErrors(form.error.issues) });
 		}
 	},
 

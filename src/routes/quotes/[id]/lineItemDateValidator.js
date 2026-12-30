@@ -1,11 +1,7 @@
 import { z } from 'zod';
 
 const dateValidator = z.coerce
-	.date({
-		errorMap: (issue, { defaultError }) => ({
-			message: issue.code === 'invalid_date' ? 'Please enter a date.' : defaultError
-		})
-	})
+	.date({ error: 'Please enter a date.' })
 	.refine((val) => val.getTime() > new Date().getTime(), {
 		message: 'Date must not be in the past.'
 	})

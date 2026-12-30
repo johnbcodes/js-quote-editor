@@ -48,7 +48,7 @@ export const actions = {
 				.insert(lineItemDates)
 				.values({ quoteId: form.data.quoteId, date: form.data.date.toISOString() });
 		} else {
-			return fail(422, { error: true, errors: transformErrors(form.error.errors) });
+			return fail(422, { error: true, errors: transformErrors(form.error.issues) });
 		}
 	},
 
@@ -62,7 +62,7 @@ export const actions = {
 				.set({ date: form.data.date.toISOString() })
 				.where(eq(lineItemDates.id, form.data.id));
 		} else {
-			return fail(422, { error: true, errors: transformErrors(form.error.errors) });
+			return fail(422, { error: true, errors: transformErrors(form.error.issues) });
 		}
 	},
 
@@ -88,7 +88,7 @@ export const actions = {
 				unitPrice: form.data.unitPrice
 			});
 		} else {
-			return fail(422, { error: true, errors: transformErrors(form.error.errors) });
+			return fail(422, { error: true, errors: transformErrors(form.error.issues) });
 		}
 	},
 
@@ -107,7 +107,7 @@ export const actions = {
 				})
 				.where(eq(lineItems.id, form.data.id));
 		} else {
-			return fail(422, { error: true, errors: transformErrors(form.error.errors) });
+			return fail(422, { error: true, errors: transformErrors(form.error.issues) });
 		}
 	},
 
