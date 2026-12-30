@@ -37,8 +37,10 @@
 			onclick={() => {
 				creating = true;
 				form = undefined;
-			}}>New date</button
+			}}
 		>
+			New date
+		</button>
 	</div>
 
 	<div>
@@ -74,8 +76,10 @@
 					class="button button-light"
 					onclick={() => {
 						creating = false;
-					}}>Cancel</button
+					}}
 				>
+					Cancel
+				</button>
 				<input name="commit" type="submit" value="Create date" class="button button-secondary" />
 			</form>
 		{/if}

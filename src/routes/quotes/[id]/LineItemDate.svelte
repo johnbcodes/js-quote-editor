@@ -67,8 +67,10 @@
 					onclick={() => {
 						editingDate = true;
 						form = undefined;
-					}}>Edit</button
+					}}
 				>
+					Edit
+				</button>
 			</div>
 		</div>
 	{:else}
@@ -104,8 +106,10 @@
 				onclick={() => {
 					editingDate = false;
 					form = undefined;
-				}}>Cancel</button
+				}}
 			>
+				Cancel
+			</button>
 			<input name="commit" type="submit" value="Update date" class="button button-secondary" />
 		</form>
 	{/if}
@@ -192,15 +196,18 @@
 					<textarea
 						name="description"
 						class="form-input resize-none"
-						placeholder="Description (optional)"></textarea>
+						placeholder="Description (optional)"
+					></textarea>
 				</div>
 				<button
 					class="button button-light"
 					onclick={() => {
 						creatingItem = false;
 						form = undefined;
-					}}>Cancel</button
+					}}
 				>
+					Cancel
+				</button>
 				<input name="commit" type="submit" value="Create item" class="button button-secondary" />
 			</form>
 		{/if}
@@ -212,8 +219,10 @@
 				onclick={() => {
 					creatingItem = true;
 					form = undefined;
-				}}>Add item</button
+				}}
 			>
+				Add item
+			</button>
 		</div>
 	</div>
 </div>

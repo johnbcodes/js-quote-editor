@@ -29,8 +29,10 @@
 			onclick={() => {
 				creating = true;
 				form = undefined;
-			}}>Add quote</button
+			}}
 		>
+			Add quote
+		</button>
 	</div>
 
 	<div id="quotes">
@@ -66,8 +68,10 @@
 					class="button button-light"
 					onclick={() => {
 						creating = false;
-					}}>Cancel</button
+					}}
 				>
+					Cancel
+				</button>
 				<input name="commit" type="submit" value="Create quote" class="button button-secondary" />
 			</form>
 		{/if}
@@ -89,8 +93,10 @@
 					onclick={() => {
 						creating = true;
 						form = undefined;
-					}}>Add quote</button
+					}}
 				>
+					Add quote
+				</button>
 			</div>
 		{/if}
 	</div>

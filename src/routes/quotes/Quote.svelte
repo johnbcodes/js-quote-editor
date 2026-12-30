@@ -46,8 +46,10 @@
 					onclick={() => {
 						editing = true;
 						form = undefined;
-					}}>Edit</button
+					}}
 				>
+					Edit
+				</button>
 			</div>
 		</div>
 	{:else}
@@ -85,8 +87,10 @@
 				onclick={() => {
 					editing = false;
 					form = undefined;
-				}}>Cancel</button
+				}}
 			>
+				Cancel
+			</button>
 			<input name="commit" type="submit" value="Update quote" class="button button-secondary" />
 		</form>
 	{/if}

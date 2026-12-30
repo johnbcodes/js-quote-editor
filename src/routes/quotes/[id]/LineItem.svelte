@@ -59,8 +59,10 @@
 				onclick={() => {
 					editing = true;
 					form = undefined;
-				}}>Edit</button
+				}}
 			>
+				Edit
+			</button>
 		</div>
 	</div>
 {:else}
@@ -123,16 +125,18 @@
 			<textarea
 				name="description"
 				class="form-input resize-none"
-				placeholder="Description (optional)">{lineItem.description}</textarea
-			>
+				placeholder="Description (optional)"
+				>{lineItem.description}</textarea>
 		</div>
 		<button
 			class="button button-light"
 			onclick={() => {
 				editing = false;
 				form = undefined;
-			}}>Cancel</button
+			}}
 		>
+			Cancel
+		</button>
 		<input name="commit" type="submit" value="Update item" class="button button-secondary" />
 	</form>
 {/if}
