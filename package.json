@@ -20,7 +20,7 @@
 	"dependencies": {
 		"@tailwindcss/vite": "^4.1.15",
 		"drizzle-orm": "^0.45.1",
-		"postgres": "^3.4.7",
+		"postgres": "^4.4.0",
 		"ulidx": "^2.4.1"
 	},
 	"overrides": {
